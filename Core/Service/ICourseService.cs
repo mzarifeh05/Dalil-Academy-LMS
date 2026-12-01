@@ -8,7 +8,7 @@ namespace Core.Service
 {
     public interface ICourseService
     {
-        Task<List<CourseResponseDTO>> GetAllAsync();
+        Task<PageResult<CourseResponseDTO>> GetPageAsync(int page, int pageSize);
         Task<CourseResponseDTO?> GetByIdAsync(int id);
         Task<CourseResponseDTO> CreateAsync(CreateCourseDTO course);
         Task UpdateAsync(int id, Course input);

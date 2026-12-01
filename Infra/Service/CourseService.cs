@@ -15,10 +15,9 @@ namespace Infra.Service
 {
     public class CourseService(ICourseRepository courseRepository, IValidator<CreateCourseDTO> validator) : ICourseService
     {
-        public async Task<List<CourseResponseDTO>> GetAllAsync() 
+        public Task<PageResult<CourseResponseDTO>> GetPageAsync(int page, int pageSize)
         {
-            var courses = await courseRepository.GetAllAsync();
-            return courses.Select(c => c.ToDTO()).ToList();
+            return courseRepository.GetPageAsync(page, pageSize);
         }
         public async Task<CourseResponseDTO?> GetByIdAsync(int id)
         {

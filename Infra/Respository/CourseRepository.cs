@@ -1,4 +1,5 @@
-﻿using Core.Entities;
+﻿using Core.DTOs;
+using Core.Entities;
 using Core.Exceptions;
 using Core.Respository;
 using Infra.Data;
@@ -12,9 +13,16 @@ namespace Infra.Respository
 {
     public class CourseRepository(AppDbContext db) : ICourseRepository
     {
-        public Task<List<Course>> GetAllAsync()
+        public async Task<PageResult<CourseResponseDTO>> GetPageAsync(int page, int pageSize)
         {
-            return db.Courses.Include(c => c.Instructor).ToListAsync();
+            var count = await db.Courses.CountAsync();
+            var items = await db.Courses
+                .OrderBy(c => c.Id)
+                .Skip((page-1) * pageSize)
+                .Take(pageSize)
+                .Select(c => new CourseResponseDTO(c.Id, c.Title, c.Price, c.Instructor!.FullName))
+                .ToListAsync();
+            return new PageResult<CourseResponseDTO>(items, page, pageSize, count);
         }
         public async Task<Course?> GetByIdAsync(int id) => 
             await db.Courses

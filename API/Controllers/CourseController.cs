@@ -14,9 +14,11 @@ namespace API.Controllers
     {
 
         [HttpGet]
-        public async Task<ActionResult<List<CourseResponseDTO>>> GetAll()
+        public async Task<ActionResult<PageResult<CourseResponseDTO>>> GetAll([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
-            return Ok(await courseService.GetAllAsync());
+            page = Math.Max(page, 1);
+            pageSize = Math.Clamp(pageSize, 1, 50);
+            return Ok(await courseService.GetPageAsync(page, pageSize));
         }
         [HttpGet("{id:int}")]
         public async Task<ActionResult<CourseResponseDTO>> GetById(int id)
