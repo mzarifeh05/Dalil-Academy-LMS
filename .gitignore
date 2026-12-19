@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# Local study documents
+/documents/
+
 # User-specific files
 *.rsuser
 *.suo
